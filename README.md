@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Jokerboozp/continew-cloud-front/actions/workflows/ci.yml/badge.svg)](https://github.com/Jokerboozp/continew-cloud-front/actions/workflows/ci.yml)
 
-**ContiNew Cloud Front** 是 [ContiNew Cloud](https://github.com/Jokerboozp/continew-cloud) 微服务平台的配套前端工程（基于 ContiNew Admin UI 4.2.0 · Vue 3 + TypeScript + Arco Design Vue + Vite + Pinia）。
+**ContiNew Cloud Front** 是 [ContiNew Cloud Backend](https://github.com/Jokerboozp/continew-cloud-backend) 微服务平台的配套前端工程（基于 ContiNew Admin UI 4.2.0 · Vue 3 + TypeScript + Arco Design Vue + Vite + Pinia）。
 
 ## 后端网关对接说明
 
