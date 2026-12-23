@@ -5,17 +5,12 @@ import { resetRouter } from '@/router'
 import {
   type AccountLoginReq,
   AuthTypeConstants,
-  type EmailLoginReq,
   type LoginResp,
-  type PhoneLoginReq,
   type UserInfo,
   accountLogin as accountLoginApi,
-  emailLogin as emailLoginApi,
   getUserInfo as getUserInfoApi,
   logout as logoutApi,
-  phoneLogin as phoneLoginApi,
   refreshToken as refreshTokenApi,
-  socialLogin as socialLoginApi,
 } from '@/apis'
 import {
   clearAccessToken,
@@ -87,30 +82,6 @@ const storeSetup = () => {
     })
   }
 
-  // 邮箱登录
-  const emailLogin = async (req: EmailLoginReq, tenantCode?: string) => {
-    await withAuthLifecycleLock(async () => {
-      const res = await emailLoginApi({ ...req, clientId: import.meta.env.VITE_CLIENT_ID, authType: AuthTypeConstants.EMAIL }, tenantCode)
-      saveLoginState(res.data)
-    })
-  }
-
-  // 手机号登录
-  const phoneLogin = async (req: PhoneLoginReq, tenantCode?: string) => {
-    await withAuthLifecycleLock(async () => {
-      const res = await phoneLoginApi({ ...req, clientId: import.meta.env.VITE_CLIENT_ID, authType: AuthTypeConstants.PHONE }, tenantCode)
-      saveLoginState(res.data)
-    })
-  }
-
-  // 三方账号登录
-  const socialLogin = async (source: string, req: any) => {
-    await withAuthLifecycleLock(async () => {
-      const res: any = await socialLoginApi({ ...req, source, clientId: import.meta.env.VITE_CLIENT_ID, authType: AuthTypeConstants.SOCIAL })
-      saveLoginState(res.data)
-    })
-  }
-
   // 退出登录回调
   const logoutCallBack = async () => {
     roles.value = []
@@ -156,9 +127,6 @@ const storeSetup = () => {
     permissions,
     pwdExpiredShow,
     accountLogin,
-    emailLogin,
-    phoneLogin,
-    socialLogin,
     logout,
     logoutCallBack,
     getInfo,

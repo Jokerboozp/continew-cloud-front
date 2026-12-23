@@ -59,6 +59,11 @@ export function resetUserPwd(data: any, id: string) {
   return http.patch(`${BASE_URL}/${id}/password`, data)
 }
 
+/** @desc 修改当前用户密码 */
+export function updateUserPassword(data: { oldPassword: string, newPassword: string }) {
+  return http.patch(`${BASE_URL}/password`, data)
+}
+
 /** @desc 分配角色 */
 export function updateUserRole(data: { roleIds: string[] }, id: string) {
   return http.patch(`${BASE_URL}/${id}/role`, data)

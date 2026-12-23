@@ -13,14 +13,6 @@
     >
       <template #toolbar-left>
         <a-input-search v-model="queryForm.description" placeholder="搜索名称/描述" allow-clear @search="search" />
-        <a-select
-          v-model="queryForm.packageId"
-          :options="packageList"
-          placeholder="请选择套餐"
-          style="width: 200px"
-          allow-clear
-          @change="search"
-        />
         <a-button @click="reset">
           <template #icon><icon-refresh /></template>
           <template #default>重置</template>
@@ -90,14 +82,11 @@ import { type TenantQuery, type TenantResp, deleteTenant, listTenant } from '@/a
 import { useTable } from '@/hooks'
 import { isMobile } from '@/utils'
 import has from '@/utils/has'
-import { listTenantPackageDict } from '@/apis/tenant'
-import type { LabelValueState } from '@/types/global'
 
 defineOptions({ name: 'TenantManagement' })
 
 const queryForm = reactive<TenantQuery>({
   description: undefined,
-  packageId: undefined,
   status: undefined,
   sort: ['createTime,desc'],
 })
@@ -119,7 +108,6 @@ const columns: TableInstance['columns'] = [
   },
   { title: '编码', dataIndex: 'code', slotName: 'code', width: 150 },
   { title: '名称', dataIndex: 'name', slotName: 'name', ellipsis: true, tooltip: true },
-  { title: '套餐', dataIndex: 'packageName', slotName: 'packageName' },
   { title: '域名', dataIndex: 'domain', slotName: 'domain', ellipsis: true, tooltip: true },
   { title: '过期时间', dataIndex: 'expireTime', slotName: 'expireTime', width: 180 },
   { title: '管理员用户', dataIndex: 'adminUsername', slotName: 'adminUsername', ellipsis: true, tooltip: true },
@@ -143,7 +131,6 @@ const columns: TableInstance['columns'] = [
 // 重置
 const reset = () => {
   queryForm.description = undefined
-  queryForm.packageId = undefined
   queryForm.status = undefined
   search()
 }
@@ -178,17 +165,6 @@ const AdminUserPwdUpdateModalRef = ref<InstanceType<typeof AdminUserPwdUpdateMod
 const onUpdateAdminUserPwd = (record: TenantResp) => {
   AdminUserPwdUpdateModalRef.value?.open(record.id)
 }
-
-const packageList = ref<LabelValueState[]>([])
-// 查询套餐列表
-const getPackageList = async () => {
-  const { data } = await listTenantPackageDict()
-  packageList.value = data
-}
-
-onMounted(() => {
-  getPackageList()
-})
 </script>
 
 <style scoped lang="scss"></style>

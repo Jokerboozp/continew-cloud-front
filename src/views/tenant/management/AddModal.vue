@@ -20,8 +20,6 @@ import { addTenant, getTenant, updateTenant } from '@/apis/tenant/management'
 import { type ColumnItem, GiForm } from '@/components/GiForm'
 import { useResetReactive } from '@/hooks'
 import { encryptByRsa } from '@/utils/encrypt'
-import { listTenantPackageDict } from '@/apis/tenant'
-import type { LabelValueState } from '@/types/global'
 
 const emit = defineEmits<{
   (e: 'save-success'): void
@@ -34,13 +32,6 @@ const visible = ref(false)
 const isUpdate = computed(() => !!dataId.value)
 const title = computed(() => (isUpdate.value ? '修改租户' : '新增租户'))
 const formRef = ref<InstanceType<typeof GiForm>>()
-
-const packageList = ref<LabelValueState[]>([])
-// 查询租户套餐
-const getPackageList = async () => {
-  const { data } = await listTenantPackageDict()
-  packageList.value = data
-}
 
 const [form, resetForm] = useResetReactive({
   status: 1,
@@ -118,19 +109,6 @@ const columns: ColumnItem[] = reactive([
     },
   },
   {
-    label: '套餐',
-    field: 'packageId',
-    type: 'select',
-    span: 24,
-    required: true,
-    hide: () => {
-      return isUpdate.value
-    },
-    props: {
-      options: packageList,
-    },
-  },
-  {
     label: '描述',
     field: 'description',
     type: 'textarea',
@@ -155,7 +133,6 @@ const columns: ColumnItem[] = reactive([
 const reset = () => {
   formRef.value?.formRef?.resetFields()
   resetForm()
-  getPackageList()
 }
 
 // 保存

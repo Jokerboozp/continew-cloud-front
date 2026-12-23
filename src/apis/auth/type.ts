@@ -43,13 +43,10 @@ export interface RouteItem {
 }
 
 /** 认证类型 */
-export type AuthType = 'ACCOUNT' | 'PHONE' | 'EMAIL' | 'SOCIAL'
+export type AuthType = 'ACCOUNT'
 
 export const AuthTypeConstants = {
   ACCOUNT: 'ACCOUNT',
-  PHONE: 'PHONE',
-  EMAIL: 'EMAIL',
-  SOCIAL: 'SOCIAL',
 } as const
 
 /** 基础认证请求接口 */
@@ -66,18 +63,6 @@ export interface AccountLoginReq extends AuthReq {
   uuid: string
 }
 
-/** 手机号登录请求参数 */
-export interface PhoneLoginReq extends AuthReq {
-  phone: string
-  captcha: string
-}
-
-/** 邮箱登录请求参数 */
-export interface EmailLoginReq extends AuthReq {
-  email: string
-  captcha: string
-}
-
 /** 登录响应类型 */
 export interface LoginResp {
   /** 短期访问令牌，前端仅持久化该字段。 */
@@ -90,9 +75,4 @@ export interface LoginResp {
   refreshToken?: string
   /** 后端根据登录/刷新会话返回的租户 ID。 */
   tenantId?: string | number | null
-}
-
-/** 第三方登录授权类型 */
-export interface SocialAuthAuthorizeResp {
-  authorizeUrl: string
 }

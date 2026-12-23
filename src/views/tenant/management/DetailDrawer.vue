@@ -8,7 +8,6 @@
         <a-typography-paragraph copyable>{{ dataDetail?.code }}</a-typography-paragraph>
       </a-descriptions-item>
       <a-descriptions-item label="名称">{{ dataDetail?.name }}</a-descriptions-item>
-      <a-descriptions-item label="套餐">{{ dataDetail?.packageName }}</a-descriptions-item>
       <a-descriptions-item label="域名">
         <a v-if="dataDetail?.domain" style="color: rgb(var(--arcoblue-7))">{{ dataDetail?.domain }}</a>
         <span v-else style="color: red" class="text-red-4">未设置</span>
@@ -36,9 +35,7 @@
 <script setup lang="ts">
 import { useWindowSize } from '@vueuse/core'
 import { type TenantResp, getTenant as getDetail } from '@/apis/tenant/management'
-import { useMenu } from '@/hooks/app'
 
-const { menuList, getTenantPackageMenuList } = useMenu()
 const { width } = useWindowSize()
 
 const dataId = ref('')
@@ -54,9 +51,6 @@ const getDataDetail = async () => {
 // 打开
 const onOpen = async (id: string) => {
   dataId.value = id
-  if (!menuList.value.length) {
-    await getTenantPackageMenuList()
-  }
   await getDataDetail()
   visible.value = true
 }

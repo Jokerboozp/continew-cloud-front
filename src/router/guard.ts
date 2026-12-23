@@ -72,7 +72,7 @@ const compareTag = async () => {
 }
 
 /** 免登录白名单 */
-const whiteList = ['/login', '/social/callback', '/pwdExpired']
+const whiteList = ['/login', '/pwdExpired']
 
 /** 是否已经生成过路由表 */
 let hasRouteFlag = false
@@ -125,7 +125,7 @@ export const setupRouterGuard = (router: Router) => {
     const routeStore = useRouteStore()
     // Access Token 不持久化。首次进入受保护页面时必须先尝试用 HttpOnly Cookie 恢复，
     // 再决定是否跳转登录页，避免浏览器刷新页面后误判为未登录。
-    if (!getAccessToken() && (!whiteList.includes(to.path) || to.path === '/social/callback')) {
+    if (!getAccessToken() && !whiteList.includes(to.path)) {
       await restoreSessionOnce(userStore)
     }
     // 判断该用户是否登录

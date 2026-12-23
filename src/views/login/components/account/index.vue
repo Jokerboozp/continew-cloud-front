@@ -27,10 +27,7 @@
       </div>
     </a-form-item>
     <a-form-item>
-      <a-row justify="space-between" align="center" class="w-full">
-        <a-checkbox v-model="loginConfig.rememberMe">记住我</a-checkbox>
-        <a-link>忘记密码</a-link>
-      </a-row>
+      <a-checkbox v-model="loginConfig.rememberMe">记住我</a-checkbox>
     </a-form-item>
     <a-form-item>
       <a-space direction="vertical" fill class="w-full">

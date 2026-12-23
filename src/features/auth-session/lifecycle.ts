@@ -1,5 +1,5 @@
 /** 浏览器同源范围内统一串行化会写入 Refresh Token Cookie 的认证请求。 */
-const AUTH_LIFECYCLE_LOCK = 'continew-auth-lifecycle'
+const AUTH_LIFECYCLE_LOCK = 'app-auth-lifecycle'
 
 interface WebLockManager {
   request: <T>(

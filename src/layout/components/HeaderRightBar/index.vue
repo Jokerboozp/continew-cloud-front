@@ -12,25 +12,6 @@
         </a-button>
       </a-tooltip>
 
-      <!-- 消息通知 -->
-      <a-popover
-        position="bottom"
-        trigger="click"
-        :content-style="{ marginTop: '-5px', padding: 0, border: 'none' }"
-        :arrow-style="{ width: 0, height: 0 }"
-      >
-        <a-badge :count="unreadMessageCount" dot>
-          <a-button size="mini" class="gi_hover_btn">
-            <template #icon>
-              <icon-notification :size="18" />
-            </template>
-          </a-button>
-        </a-badge>
-        <template #content>
-          <Message @readall-success="getMessageCount" />
-        </template>
-      </a-popover>
-
       <!-- 全屏切换组件 -->
       <a-tooltip v-if="!['xs', 'sm'].includes(breakpoint)" content="全屏切换" position="bottom">
         <a-button size="mini" class="gi_hover_btn" @click="toggle">
@@ -55,13 +36,6 @@
           <icon-down />
         </a-row>
         <template #content>
-          <a-doption @click="router.push('/user/profile')">
-            <span>个人中心</span>
-          </a-doption>
-          <a-doption @click="router.push('/user/message')">
-            <span>消息中心</span>
-          </a-doption>
-          <a-divider :margin="0" />
           <a-doption @click="logout">
             <span>退出登录</span>
           </a-doption>
@@ -76,84 +50,16 @@
 <script setup lang="ts">
 import { Modal } from '@arco-design/web-vue'
 import { useFullscreen } from '@vueuse/core'
-import { onMounted, ref } from 'vue'
-import Message from './Message.vue'
+import { ref } from 'vue'
 import SettingDrawer from './SettingDrawer.vue'
 import Search from './Search.vue'
-import { getUnreadMessageCount } from '@/apis'
 import { useUserStore } from '@/stores'
-import { getAccessToken, onAccessTokenChange } from '@/features/auth-session/access-token'
 import { useBreakpoint, useDevice } from '@/hooks'
 
 defineOptions({ name: 'HeaderRight' })
 
 const { isDesktop } = useDevice()
 const { breakpoint } = useBreakpoint()
-let socket: WebSocket | undefined
-let socketToken: string | undefined
-
-const unreadMessageCount = ref(0)
-// 初始化 WebSocket
-const initWebSocket = (token: string) => {
-  if (socketToken === token
-    && socket
-    && (socket.readyState === WebSocket.CONNECTING || socket.readyState === WebSocket.OPEN)) {
-    return
-  }
-  const previousSocket = socket
-  const currentSocket = new WebSocket(`${import.meta.env.VITE_API_WS_URL}/websocket?token=${token}`)
-  socket = currentSocket
-  socketToken = token
-  if (previousSocket) {
-    previousSocket.close()
-  }
-  currentSocket.onopen = () => {
-    // console.log('WebSocket connection opened')
-  }
-
-  currentSocket.onmessage = (event) => {
-    unreadMessageCount.value = Number.parseInt(event.data)
-  }
-
-  currentSocket.onerror = () => {
-    // console.error('WebSocket error:', error)
-  }
-
-  currentSocket.onclose = () => {
-    if (socket === currentSocket) {
-      socket = undefined
-      socketToken = undefined
-    }
-    // console.log('WebSocket connection closed')
-  }
-}
-
-const stopAccessTokenListener = onAccessTokenChange((token) => {
-  if (token) {
-    initWebSocket(token)
-  } else if (socket) {
-    socket.close()
-    socket = undefined
-    socketToken = undefined
-  }
-})
-onBeforeUnmount(() => {
-  stopAccessTokenListener()
-  if (socket) {
-    socket.close()
-  }
-})
-
-// 查询未读消息数量
-const getMessageCount = async () => {
-  const { data } = await getUnreadMessageCount()
-  unreadMessageCount.value = data.total
-  const accessToken = getAccessToken()
-  if (accessToken) {
-    initWebSocket(accessToken)
-  }
-}
-
 const { isFullscreen, toggle } = useFullscreen()
 
 const router = useRouter()
@@ -178,10 +84,6 @@ const logout = () => {
     },
   })
 }
-
-onMounted(() => {
-  getMessageCount()
-})
 </script>
 
 <style scoped lang="scss">
